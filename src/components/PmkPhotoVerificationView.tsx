@@ -53,6 +53,7 @@ function formatPhotoSource(source?: string): string {
   const s = (source ?? '').trim().toUpperCase();
   if (s === 'CAMERA') return 'Kamera Langsung';
   if (s === 'GALLERY') return 'Galeri';
+  if (s === 'CAMERA_OR_GALLERY') return 'Kamera / Galeri';
   return source || 'Tidak diketahui';
 }
 
