@@ -16,6 +16,11 @@ dist-ssr
 .env.*.local
 *.local
 
+# Firebase Admin SDK / Service Account credentials
+*firebase-adminsdk*.json
+serviceAccountKey.json
+.firebase/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

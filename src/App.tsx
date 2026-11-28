@@ -1,42 +1,26 @@
-import { app, analytics } from './firebase';
+import { Loader2 } from 'lucide-react';
+import { useAuth } from './contexts/auth-context';
+import { DashboardPage } from './pages/DashboardPage';
+import { LoginPage } from './pages/LoginPage';
 import './App.css';
 
 function App() {
-  const projectId = app.options.projectId ?? 'Not configured';
-  const authDomain = app.options.authDomain ?? 'Not configured';
+  const { user, isAdmin, loading } = useAuth();
 
-  return (
-    <main className="container">
-      <section className="card">
-        <span className="badge">React + Vite + Firebase</span>
-        <h1 className="title">Kanguru Siaga Admin</h1>
-        <p className="subtitle">
-          Proyek web admin berhasil diinisialisasi dan terhubung dengan Firebase SDK.
-        </p>
+  if (loading) {
+    return (
+      <main className="loading-screen">
+        <Loader2 size={28} className="spin" />
+        <p>Memverifikasi sesi admin...</p>
+      </main>
+    );
+  }
 
-        <div className="status-box">
-          <div className="status-row">
-            <span className="status-label">Firebase App</span>
-            <span className="status-value status-ok">Connected</span>
-          </div>
-          <div className="status-row">
-            <span className="status-label">Project ID</span>
-            <span className="status-value">{projectId}</span>
-          </div>
-          <div className="status-row">
-            <span className="status-label">Auth Domain</span>
-            <span className="status-value">{authDomain}</span>
-          </div>
-          <div className="status-row">
-            <span className="status-label">Analytics</span>
-            <span className="status-value">
-              {analytics ? 'Initialized' : 'Unavailable'}
-            </span>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+  if (!user || !isAdmin) {
+    return <LoginPage />;
+  }
+
+  return <DashboardPage />;
 }
 
 export default App;
